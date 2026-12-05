@@ -1,0 +1,197 @@
+{
+ "id": "pipedrive",
+ "guide": {
+  "app": "Pipedrive",
+  "review": {
+   "required": "depends",
+   "claim": "Public apps must pass Pipedrive's review before outside users can use them, while private apps can be shared by link without that review.",
+   "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+   "quote": "Each new public app submitted to the Pipedrive Marketplace has to pass our approval process",
+   "status": "sourced"
+  },
+  "wait": {
+   "value": null,
+   "claim": "The provider does not state a review time.",
+   "url": null,
+   "quote": null,
+   "status": "unknown"
+  },
+  "steps": [
+   {
+    "title": "Get a developer sandbox account",
+    "detail": "Sign up for a developer sandbox account, since you need it to reach the Developer Hub.",
+    "who": "human",
+    "waits": false,
+    "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+    "quote": "get access to the Developer Hub",
+    "status": "sourced"
+   },
+   {
+    "title": "Create a private app",
+    "detail": "Open Developer Hub from your company settings, click Create an app, and choose Create private app.",
+    "who": "human",
+    "waits": false,
+    "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+    "quote": "To register a new app, click on the green \u201cCreate an app\u201d button",
+    "status": "sourced"
+   },
+   {
+    "title": "Enter name and callback URL",
+    "detail": "Fill in the app name and a callback URL on the Basic info tab, then save.",
+    "who": "human",
+    "waits": false,
+    "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+    "quote": "This tab has two required fields \u2013 App name and OAuth Callback URL",
+    "status": "sourced"
+   },
+   {
+    "title": "Copy client ID and secret",
+    "detail": "Read the client ID and client secret from the OAuth and access scopes tab and store them in your app's configuration.",
+    "who": "agent",
+    "waits": false,
+    "url": "https://pipedrive.readme.io/docs/client-id-and-client-secret",
+    "quote": "are values you need to go through OAuth authorization",
+    "status": "sourced"
+   },
+   {
+    "title": "Choose access scopes",
+    "detail": "Select only the data access your agent needs on the OAuth and access scopes tab.",
+    "who": "human",
+    "waits": false,
+    "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+    "quote": "you can specify precisely what data access your application needs",
+    "status": "sourced"
+   },
+   {
+    "title": "Install and test the app",
+    "detail": "Click Install and test, approve the OAuth screen, and run your agent's login flow in your sandbox account.",
+    "who": "human",
+    "waits": false,
+    "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+    "quote": "You will then be brought to the OAuth confirmation dialog where you can allow and install your app to begin testing it.",
+    "status": "sourced"
+   },
+   {
+    "title": "Make the private app live",
+    "detail": "Click Change to live once your callback URL works and testing passes.",
+    "who": "human",
+    "waits": false,
+    "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+    "quote": "You have to make your private app live before you can share it.",
+    "status": "sourced"
+   },
+   {
+    "title": "Share the installation link",
+    "detail": "Copy the installation link from the app menu and give it to your customers so they can install the app on their own Pipedrive company.",
+    "who": "human",
+    "waits": false,
+    "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+    "quote": "Once your private app is live, you can share it via its installation link.",
+    "status": "sourced"
+   }
+  ],
+  "have_ready": [
+   {
+    "title": "Developer sandbox account",
+    "detail": "You need a sandbox account to see Developer Hub and create the app.",
+    "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+    "quote": "get access to the Developer Hub",
+    "status": "sourced"
+   },
+   {
+    "title": "Working callback URL",
+    "detail": "Have one live callback URL ready, because each app allows only one.",
+    "url": "https://pipedrive.readme.io/docs/client-id-and-client-secret",
+    "quote": "Keep in mind that we allow only one callback URL per app",
+    "status": "sourced"
+   },
+   {
+    "title": "Scope explanations",
+    "detail": "For a public app, write what your app does with each scope you request.",
+    "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+    "quote": "you explain what your app does with each scope when you submit it",
+    "status": "sourced"
+   },
+   {
+    "title": "Demo video for review",
+    "detail": "For a public app, record a demo that shows how your app uses permissions and scopes.",
+    "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+    "quote": "Provide our team with a demo video in which you explain the usage of permissions and scopes",
+    "status": "sourced"
+   }
+  ],
+  "catches": [
+   {
+    "title": "Draft apps work only in-company",
+    "detail": "A draft private app can only be used by users in the same Pipedrive company, so outside customers cannot install it yet.",
+    "fix": "Click Change to live before you send the installation link to customers.",
+    "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+    "quote": "It can be shared with users in the same Pipedrive company.",
+    "status": "sourced"
+   },
+   {
+    "title": "Callback URL must work",
+    "detail": "Pipedrive checks the callback URL when you make a private app live, so a placeholder URL will block this step.",
+    "fix": "Replace any placeholder with your real callback URL before clicking Change to live.",
+    "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+    "quote": "ensure your OAuth callback URL is a functioning one",
+    "status": "sourced"
+   },
+   {
+    "title": "Live apps cannot go back",
+    "detail": "Once a private app is live, it cannot be changed back to draft.",
+    "fix": "Finish install and test before you click Change to live.",
+    "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+    "quote": "Note that live private apps cannot be reverted to draft status.",
+    "status": "sourced"
+   },
+   {
+    "title": "App type cannot change",
+    "detail": "The app type cannot be changed after you create the app.",
+    "fix": "Choose private app for direct customer sharing, unless you plan a public Marketplace listing.",
+    "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+    "quote": "Do pick your app type carefully, as it cannot be changed later on Developer Hub.",
+    "status": "sourced"
+   },
+   {
+    "title": "Request only needed scopes",
+    "detail": "The approval checklist asks for only the scopes your use case needs, which can block a public app that asks for too much.",
+    "fix": "Remove any scope your agent does not use before you test or submit.",
+    "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+    "quote": "Your app only requests necessary scopes and permissions for your particular use case and functionality",
+    "status": "sourced"
+   },
+   {
+    "title": "Public reviews take longer",
+    "detail": "The provider says app reviews are taking longer than usual right now.",
+    "fix": "Start with a private app for customers now, and submit a public app later if you need a Marketplace listing.",
+    "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+    "quote": "Heads up! Pipedrive marketplace is going through some changes so app reviews take longer.",
+    "status": "sourced"
+   }
+  ],
+  "help": {
+   "claim": "The provider says to contact its Marketplace team by email for help during the app process.",
+   "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+   "quote": "if you encounter difficulties, you can contact us via",
+   "status": "sourced"
+  }
+ },
+ "stats": {
+  "sourced": 20,
+  "unverified": 0,
+  "unknown": 1
+ },
+ "difficulty": {
+  "level": "Medium",
+  "reason": "Review depends on your app. 7 steps need a person."
+ },
+ "input": {
+  "app": "Pipedrive",
+  "use": "",
+  "audience": "outside customers"
+ },
+ "model": "claude-haiku-5-5",
+ "checkedAt": "2026-12-05T04:45:40.868Z",
+ "tokens": 143938
+}

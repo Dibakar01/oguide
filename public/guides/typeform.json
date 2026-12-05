@@ -1,0 +1,163 @@
+{
+ "id": "typeform",
+ "guide": {
+  "app": "Typeform",
+  "review": {
+   "required": "unknown",
+   "claim": "The official guide ends app registration with a Register app click and names no review or approval step.",
+   "url": "https://www.typeform.com/developers/get-started/applications/",
+   "quote": "Click **Register app**.",
+   "status": "unverified"
+  },
+  "wait": {
+   "value": null,
+   "claim": "The provider does not state a review time.",
+   "url": null,
+   "quote": null,
+   "status": "unknown"
+  },
+  "steps": [
+   {
+    "title": "Open Developer Apps in Typeform",
+    "detail": "Sign in, open the organization menu and choose Developer Apps.",
+    "who": "human",
+    "waits": false,
+    "url": "https://www.typeform.com/developers/get-started/applications/",
+    "quote": "Under **Organization** section, click **Developer Apps**.",
+    "status": "sourced"
+   },
+   {
+    "title": "Register the app",
+    "detail": "Enter the app name, website and redirect URL, then click Register app.",
+    "who": "human",
+    "waits": false,
+    "url": "https://www.typeform.com/developers/get-started/applications/",
+    "quote": "In the *Redirect URI(s)* field, type the complete callback URL for your app.",
+    "status": "sourced"
+   },
+   {
+    "title": "Save the client ID and secret",
+    "detail": "Copy the client secret when it appears, because it is shown only once.",
+    "who": "human",
+    "waits": false,
+    "url": "https://www.typeform.com/developers/get-started/applications/",
+    "quote": "After you save your app, the app's client_secret will be shown only once.",
+    "status": "sourced"
+   },
+   {
+    "title": "Build the authorization request",
+    "detail": "Create the authorize link with your client ID, redirect URL and the scopes you need.",
+    "who": "agent",
+    "waits": false,
+    "url": "https://www.typeform.com/developers/get-started/applications/",
+    "quote": "should redirect to the Typeform login screen so users can log in to their Typeform accounts.",
+    "status": "sourced"
+   },
+   {
+    "title": "Exchange the code for a token",
+    "detail": "Send the temporary code, client ID, client secret and redirect URL to the token address.",
+    "who": "agent",
+    "waits": false,
+    "url": "https://www.typeform.com/developers/get-started/applications/",
+    "quote": "Typeform then verifies all the data in the request body.",
+    "status": "sourced"
+   },
+   {
+    "title": "Let customers approve access",
+    "detail": "Customers see a consent screen listing the access scopes and can grant or deny it.",
+    "who": "human",
+    "waits": false,
+    "url": "https://www.typeform.com/developers/get-started/scopes/",
+    "quote": "users will see a consent screen that lists the scope of access for your app",
+    "status": "sourced"
+   }
+  ],
+  "have_ready": [
+   {
+    "title": "App name",
+    "detail": "Choose the name customers will see when they register and approve the app.",
+    "url": "https://www.typeform.com/developers/get-started/applications/",
+    "quote": "In the *App Name* field, type the name for your new app.",
+    "status": "sourced"
+   },
+   {
+    "title": "App website",
+    "detail": "Have the full web address of your app's homepage ready.",
+    "url": "https://www.typeform.com/developers/get-started/applications/",
+    "quote": "In the *App website* field, type the complete URL for your app's homepage.",
+    "status": "sourced"
+   },
+   {
+    "title": "Redirect URL",
+    "detail": "Have the callback address your app uses after customers log in and grant access.",
+    "url": "https://www.typeform.com/developers/get-started/applications/",
+    "quote": "URL where the application should redirect after users log in and grant access.",
+    "status": "sourced"
+   },
+   {
+    "title": "Client ID and client secret",
+    "detail": "You receive these two values when you register the app; keep them out of source code.",
+    "url": "https://www.typeform.com/developers/get-started/applications/",
+    "quote": "When you register your app, you'll receive the client_id and client_secret for your application",
+    "status": "sourced"
+   }
+  ],
+  "catches": [
+   {
+    "title": "Client secret shown only once",
+    "detail": "The client secret appears once after you save the app, so a missed copy means it must be replaced.",
+    "fix": "Copy it as soon as it appears and store it somewhere safe.",
+    "url": "https://www.typeform.com/developers/get-started/applications/",
+    "quote": "After you save your app, the app's client_secret will be shown only once.",
+    "status": "sourced"
+   },
+   {
+    "title": "Refresh tokens need offline scope",
+    "detail": "Typeform returns a refresh token only when the offline scope is requested.",
+    "fix": "Add offline to the scope list in the authorize request.",
+    "url": "https://www.typeform.com/developers/get-started/scopes/",
+    "quote": "Always add the `offline` scope to receive a",
+    "status": "sourced"
+   },
+   {
+    "title": "Access tokens expire after one week",
+    "detail": "The default access token lifetime is one week, so customer connections can stop working unless refreshed.",
+    "fix": "Plan to refresh tokens before they expire.",
+    "url": "https://www.typeform.com/developers/get-started/applications/",
+    "quote": "The default expiration period for the access tokens is 1 week.",
+    "status": "sourced"
+   },
+   {
+    "title": "Redirect URL must match exactly",
+    "detail": "The redirect URL in the token request must match the one sent in the authorize request.",
+    "fix": "Use one identical redirect URL in both requests.",
+    "url": "https://www.typeform.com/developers/get-started/applications/",
+    "quote": "Should contain the same value as the `redirect_uri` you passed to the",
+    "status": "sourced"
+   }
+  ],
+  "help": {
+   "claim": "The developer portal links to a Support page and a Community area for help.",
+   "url": "https://www.typeform.com/developers/get-started/applications/",
+   "quote": "Support",
+   "status": "unverified"
+  }
+ },
+ "stats": {
+  "sourced": 14,
+  "unverified": 2,
+  "unknown": 1
+ },
+ "difficulty": {
+  "level": "Not rated",
+  "reason": "Review not confirmed. 4 steps need a person."
+ },
+ "input": {
+  "app": "Typeform",
+  "use": "",
+  "audience": "outside customers"
+ },
+ "model": "claude-haiku-5-5",
+ "checkedAt": "2026-12-05T04:45:24.512Z",
+ "tokens": 108253
+}

@@ -1,0 +1,179 @@
+{
+ "id": "notion",
+ "guide": {
+  "app": "Notion",
+  "review": {
+   "required": "depends",
+   "claim": "Outside users can connect through OAuth without a Notion review, but Notion reviews every submission before a Marketplace listing goes live.",
+   "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+   "quote": "You can create and use a public connection without listing it.",
+   "status": "sourced"
+  },
+  "wait": {
+   "value": "5-10 business days",
+   "claim": "Notion says it replies within 5-10 business days after a Marketplace listing is submitted, and the page does not give a time for OAuth-only connections.",
+   "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+   "quote": "expect to hear back from our team within 5-10 business days via email",
+   "status": "sourced"
+  },
+  "steps": [
+   {
+    "title": "Open the Developer portal",
+    "detail": "Sign in to the Notion Developer portal and start a new public connection.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developers.notion.com/guides/get-started/authorization",
+    "quote": "Navigate to the Developer portal and create a new public connection.",
+    "status": "unverified"
+   },
+   {
+    "title": "Create an OAuth connection",
+    "detail": "Enter a name, choose OAuth, add your redirect URIs, set Installable in to Any workspace, and create the connection.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+    "quote": "Add your redirect URIs, set Installable in to Any workspace, and select Create connection.",
+    "status": "sourced"
+   },
+   {
+    "title": "Choose capabilities and copy secrets",
+    "detail": "On the Configuration tab, pick the capabilities your app needs, then copy the client ID and client secret.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+    "quote": "Then copy your OAuth client ID and OAuth client secret from the same tab.",
+    "status": "sourced"
+   },
+   {
+    "title": "Build the OAuth token exchange",
+    "detail": "Code your app to send users to the authorization URL, then exchange the returned code for an access token at the token endpoint.",
+    "who": "agent",
+    "waits": false,
+    "url": "https://developers.notion.com/guides/get-started/authorization",
+    "quote": "Make a POST request to create an access token, which exchanges the temporary code for an access token.",
+    "status": "sourced"
+   },
+   {
+    "title": "Submit Marketplace listing for review",
+    "detail": "Only if you want a Marketplace listing: submit it, then wait for Notion's review before it appears there.",
+    "who": "human",
+    "waits": true,
+    "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+    "quote": "The Notion team reviews every listing submission.",
+    "status": "sourced"
+   },
+   {
+    "title": "Share the authorization link",
+    "detail": "Give customers the authorization URL from the Configuration tab so each one can approve access and pick pages.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developers.notion.com/guides/get-started/authorization",
+    "quote": "To start the authorization flow for a public connection, direct the prospective user to the authorization URL.",
+    "status": "sourced"
+   }
+  ],
+  "have_ready": [
+   {
+    "title": "Redirect URIs",
+    "detail": "One or more URLs in your app where Notion sends users after they approve access.",
+    "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+    "quote": "The redirect URI is the URI your users will be redirected to after authorizing the public connection.",
+    "status": "unverified"
+   },
+   {
+    "title": "OAuth client ID and secret",
+    "detail": "Credentials from the Configuration tab that your server uses during the token exchange.",
+    "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+    "quote": "The client ID identifies your connection to Notion during the OAuth flow",
+    "status": "sourced"
+   },
+   {
+    "title": "Capabilities list",
+    "detail": "The permissions your connection needs, which Notion shows to users during authorization.",
+    "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+    "quote": "choose the connection's capabilities on the Configuration tab",
+    "status": "sourced"
+   },
+   {
+    "title": "Marketplace logo and images",
+    "detail": "Only needed for a Marketplace listing: a logo, images, a name, a description and a category.",
+    "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+    "quote": "Listing images and logo",
+    "status": "sourced"
+   }
+  ],
+  "catches": [
+   {
+    "title": "Installation scope cannot change later",
+    "detail": "The installation scope is fixed when you create the connection, so a selected-workspaces connection cannot later be listed.",
+    "fix": "Choose Any workspace when you create the connection, or create a new connection.",
+    "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+    "quote": "Installation scope is set once, at creation time, and can't be changed afterward.",
+    "status": "sourced"
+   },
+   {
+    "title": "Only Any workspace can list",
+    "detail": "Marketplace listing is limited to connections set to Any workspace.",
+    "fix": "Create the connection with Any workspace if you plan to list it.",
+    "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+    "quote": "Only public connections with an installation scope of Any workspace can be listed on the Marketplace.",
+    "status": "sourced"
+   },
+   {
+    "title": "Authorization URL appears after submission",
+    "detail": "The page says the authorization URL field fills in only after the connection is submitted for review, which could block testing before that point.",
+    "fix": "Submit the connection, then copy the authorization URL from the Configuration tab once it appears.",
+    "url": "https://developers.notion.com/guides/get-started/authorization",
+    "quote": "The Authorization URL field populates after a public connection is submitted for review",
+    "status": "sourced"
+   },
+   {
+    "title": "Listing locked during review",
+    "detail": "You cannot change a listing while its review is pending.",
+    "fix": "Finish all listing details and check them before you submit.",
+    "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+    "quote": "You can't edit a listing while its submission is waiting for review.",
+    "status": "sourced"
+   },
+   {
+    "title": "Brand and trademark rejections",
+    "detail": "Notion may reject a listing over brand or trademark problems, or quality concerns.",
+    "fix": "Check your name, logo and listing text for brand or trademark problems before you submit.",
+    "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+    "quote": "Connections are rejected for various reasons, from brand/trademark issues to quality concerns",
+    "status": "sourced"
+   },
+   {
+    "title": "Each user authorizes separately",
+    "detail": "Each person in a workspace must complete the authorization flow on their own.",
+    "fix": "Tell each customer to connect their own account rather than expecting one install to cover a team.",
+    "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+    "quote": "each user needs to complete the authorization flow individually",
+    "status": "sourced"
+   }
+  ],
+  "help": {
+   "claim": "For review questions, Notion points developers to its Connection Gallery Best Practices guide, and it emails the reason when a listing is not approved.",
+   "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+   "quote": "For guidance on the review process and best practices to get your connection approved",
+   "status": "sourced"
+  }
+ },
+ "stats": {
+  "sourced": 17,
+  "unverified": 2,
+  "unknown": 0
+ },
+ "difficulty": {
+  "level": "Medium",
+  "reason": "Review depends on your app. 5 steps need a person."
+ },
+ "input": {
+  "app": "Notion",
+  "use": "",
+  "audience": "outside customers"
+ },
+ "model": "claude-haiku-5-5",
+ "checkedAt": "2026-12-05T04:45:24.199Z",
+ "tokens": 58282
+}

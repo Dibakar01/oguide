@@ -1,0 +1,10 @@
+{
+  "name": "oguide",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [{ "pattern": "oguide.dibakarupadhyaya.com", "custom_domain": true }],
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // If you deploy your own copy, replace the id with the one from `wrangler kv namespace create GUIDES`.
+  "kv_namespaces": [{ "binding": "GUIDES", "id": "5c0f46358b82470882a71ab8b220c966" }]
+}

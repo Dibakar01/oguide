@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" role="img" aria-label="An app name goes to an agent that reads the official docs. Code then checks every quote against its page. Found quotes are shown as fact; the rest are labelled.">
+  <rect width="1200" height="400" fill="#ffffff"/>
+  <defs>
+    <marker id="aL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#7a6a68"/></marker>
+    <marker id="oL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#d92819"/></marker>
+    <marker id="dL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#a89896"/></marker>
+  </defs>
+
+  <!-- input -->
+  <rect x="40" y="168" width="150" height="64" rx="6" fill="none" stroke="#1a1211" stroke-width="2"/><text x="115.0" y="197.0" fill="#1a1211" font-size="14" text-anchor="middle">an app name</text><text x="115.0" y="216.0" fill="#7a6a68" font-size="11" text-anchor="middle">or its website</text>
+  <path d="M194 200 H236" stroke="#7a6a68" stroke-width="2" fill="none" marker-end="url(#aL)"/>
+
+  <!-- agent -->
+  <rect x="244" y="168" width="170" height="64" rx="6" fill="none" stroke="#1a1211" stroke-width="2"/><text x="329.0" y="197.0" fill="#1a1211" font-size="14" text-anchor="middle">agent</text><text x="329.0" y="216.0" fill="#7a6a68" font-size="11" text-anchor="middle">reads official docs</text>
+  <text x="329" y="258" fill="#7a6a68" font-size="11" text-anchor="middle">every line: URL + exact quote</text>
+  <path d="M418 200 H468" stroke="#7a6a68" stroke-width="2" fill="none" marker-end="url(#aL)"/>
+
+  <!-- the check -->
+  <path d="M540 148 L606 200 L540 252 L474 200 Z" fill="none" stroke="#d92819" stroke-width="2.5"/>
+  <text x="540" y="196" fill="#d92819" font-size="12.5" text-anchor="middle" font-weight="700">CHECK</text>
+  <text x="540" y="213" fill="#d92819" font-size="10.5" text-anchor="middle">in code</text>
+  <text x="540" y="282" fill="#7a6a68" font-size="11" text-anchor="middle">is the quote on the page?</text>
+
+  <!-- found -->
+  <path d="M606 188 C 650 188, 650 130, 700 130" stroke="#d92819" stroke-width="2" fill="none" marker-end="url(#oL)"/>
+  <text x="648" y="116" fill="#d92819" font-size="10.5" text-anchor="middle" letter-spacing="1.2">FOUND</text>
+
+  <!-- not found -->
+  <path d="M606 212 C 650 212, 650 306, 700 306" stroke="#a89896" stroke-width="2" fill="none" stroke-dasharray="5 5" marker-end="url(#dL)"/>
+  <text x="648" y="330" fill="#7a6a68" font-size="10.5" text-anchor="middle" letter-spacing="1.2">NOT FOUND</text>
+  <rect x="708" y="282" width="452" height="48" rx="6" fill="none" stroke="#a89896" stroke-width="1.6" stroke-dasharray="5 5"/>
+  <text x="726" y="311" fill="#7a6a68" font-size="12.5">labelled "Not verified". Never shown as fact.</text>
+
+  <!-- the guide -->
+  <rect x="708" y="52" width="452" height="196" rx="12" fill="none" stroke="#1a1211" stroke-width="2"/>
+  <text x="726" y="78" fill="#1a1211" font-size="13" font-weight="700">the guide</text>
+  <text x="1142" y="78" fill="#d92819" font-size="10.5" text-anchor="end">✓ Source says</text>
+  <rect x="726" y="92" width="92" height="50" rx="8" fill="#fbfaf8" stroke="#a89896" stroke-width="1.2"/><text x="736" y="111" fill="#7a6a68" font-size="9.5">Difficulty</text><text x="736" y="130" fill="#1a1211" font-size="12.5" font-weight="700">Medium</text><rect x="826" y="92" width="92" height="50" rx="8" fill="#fbfaf8" stroke="#a89896" stroke-width="1.2"/><text x="836" y="111" fill="#7a6a68" font-size="9.5">Review</text><text x="836" y="130" fill="#1a1211" font-size="12.5" font-weight="700">Depends</text><rect x="926" y="92" width="92" height="50" rx="8" fill="#fbfaf8" stroke="#a89896" stroke-width="1.2"/><text x="936" y="111" fill="#7a6a68" font-size="9.5">Wait</text><text x="936" y="130" fill="#1a1211" font-size="12.5" font-weight="700">5 days</text><rect x="1026" y="92" width="92" height="50" rx="8" fill="#fbfaf8" stroke="#a89896" stroke-width="1.2"/><text x="1036" y="111" fill="#7a6a68" font-size="9.5">Effort</text><text x="1036" y="130" fill="#1a1211" font-size="12.5" font-weight="700">5 steps</text>
+  <path d="M820 186 H1040" stroke="#a89896" stroke-width="2"/>
+  <circle cx="820" cy="186" r="13" fill="#fbfaf8" stroke="#1a1211" stroke-width="1.8"/><text x="820" y="190.500" fill="#1a1211" font-size="11" text-anchor="middle">1</text><circle cx="864" cy="186" r="13" fill="#fbfaf8" stroke="#1a1211" stroke-width="1.8"/><text x="864" y="190.500" fill="#1a1211" font-size="11" text-anchor="middle">2</text><circle cx="908" cy="186" r="13" fill="#fbfaf8" stroke="#1a1211" stroke-width="1.8"/><text x="908" y="190.500" fill="#1a1211" font-size="11" text-anchor="middle">3</text><circle cx="952" cy="186" r="13" fill="#1a1211" stroke="#1a1211" stroke-width="1.8"/><text x="952" y="190.500" fill="#ffffff" font-size="11" text-anchor="middle">4</text><circle cx="996" cy="186" r="13" fill="#fbfaf8" stroke="#1a1211" stroke-width="1.8"/><text x="996" y="190.500" fill="#1a1211" font-size="11" text-anchor="middle">5</text>
+  <text x="1092" y="190.500" fill="#d92819" font-size="11.5" font-weight="700" text-anchor="middle">LIVE</text>
+  <path d="M1012 186 H1062" stroke="#d92819" stroke-width="2" fill="none" marker-end="url(#oL)"/>
+  <text x="726" y="190.500" fill="#7a6a68" font-size="10.5">steps</text>
+  <text x="726" y="230" fill="#7a6a68" font-size="10.5">person or agent on each step · blockers with a way forward</text>
+
+  <text x="40" y="372" fill="#7a6a68" font-size="11.5">The agent writes. Plain code decides what is shown as fact.</text>
+</svg>

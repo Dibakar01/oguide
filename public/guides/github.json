@@ -1,0 +1,164 @@
+{
+ "id": "github",
+ "guide": {
+  "app": "GitHub OAuth app",
+  "review": {
+   "required": "depends",
+   "claim": "GitHub's registration steps include no review step, but a customer's organization owner may need to approve the app before its members can use it for organization data.",
+   "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+   "quote": "When OAuth app access restrictions are enabled, organization members and outside collaborators cannot authorize OAuth app access to organization resources.",
+   "status": "sourced"
+  },
+  "wait": {
+   "value": null,
+   "claim": "The provider does not state a review time.",
+   "url": null,
+   "quote": null,
+   "status": "unknown"
+  },
+  "steps": [
+   {
+    "title": "Choose the owner account",
+    "detail": "Pick your personal account or an organization where you have admin access to own the app.",
+    "who": "human",
+    "waits": false,
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "quote": "You can create and register an OAuth app under your personal account or under any organization you have administrative access to.",
+    "status": "sourced"
+   },
+   {
+    "title": "Open the new app form",
+    "detail": "In your account settings, open OAuth apps under Developer settings and start a new app.",
+    "who": "human",
+    "waits": false,
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "quote": "Click **New OAuth App**.",
+    "status": "sourced"
+   },
+   {
+    "title": "Enter name and homepage URL",
+    "detail": "Give the app a public name and enter a full homepage URL for your product.",
+    "who": "human",
+    "waits": false,
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "quote": "In \"Homepage URL\", type the full URL to your app's website.",
+    "status": "sourced"
+   },
+   {
+    "title": "Add callback URLs",
+    "detail": "Enter the callback URL your app uses after sign-in, and add more if you need them, up to 10.",
+    "who": "human",
+    "waits": false,
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "quote": "You can enter up to 10 callback URLs.",
+    "status": "sourced"
+   },
+   {
+    "title": "Set token expiry option",
+    "detail": "Keep expiring user tokens on unless your code cannot yet refresh short-lived tokens.",
+    "who": "human",
+    "waits": false,
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "quote": "If your app's authentication code hasn't been updated to support short-lived tokens, uncheck the box until support is added.",
+    "status": "sourced"
+   },
+   {
+    "title": "Register the application",
+    "detail": "Click Register application to create the app, then save the client ID and client secret it shows.",
+    "who": "human",
+    "waits": false,
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "quote": "Click **Register application**.",
+    "status": "unverified"
+   },
+   {
+    "title": "Customer organizations approve access",
+    "detail": "Customers whose organizations restrict OAuth apps must have an owner approve your app before members can use it there.",
+    "who": "human",
+    "waits": false,
+    "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+    "quote": "Users can request owner approval for OAuth apps they'd like to use, and organization owners receive a notification of pending requests.",
+    "status": "sourced"
+   }
+  ],
+  "have_ready": [
+   {
+    "title": "App name",
+    "detail": "A name for the app, as customers will see it on the authorization screen.",
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "quote": "In \"Application name\", type the name of your app.",
+    "status": "sourced"
+   },
+   {
+    "title": "Public homepage URL",
+    "detail": "The full web address of your app's website.",
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "quote": "In \"Homepage URL\", type the full URL to your app's website.",
+    "status": "sourced"
+   },
+   {
+    "title": "Authorization callback URL",
+    "detail": "The address GitHub sends users back to after they approve access.",
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "quote": "In \"Authorization callback URL\", type the callback URL of your app.",
+    "status": "sourced"
+   },
+   {
+    "title": "Public-only information",
+    "detail": "Only the information you are willing to make public should go into the app's fields.",
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "quote": "Only use information in your OAuth app that you consider public.",
+    "status": "sourced"
+   }
+  ],
+  "catches": [
+   {
+    "title": "Organization owners may block members",
+    "detail": "When an organization turns on OAuth app restrictions, its members cannot connect your app to organization data until an owner approves it.",
+    "fix": "Tell customers that their organization owner may need to approve the app before they connect.",
+    "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+    "quote": "When OAuth app access restrictions are enabled, organization members and outside collaborators cannot authorize OAuth app access to organization resources.",
+    "status": "sourced"
+   },
+   {
+    "title": "Internal URLs and private data",
+    "detail": "Entering sensitive details such as internal URLs in the app form can cause problems, since the page warns against it.",
+    "fix": "Use only public website and description text in the form, with no internal addresses.",
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "quote": "Avoid using sensitive data, such as internal URLs, when creating an OAuth app.",
+    "status": "sourced"
+   },
+   {
+    "title": "OAuth apps act only as users",
+    "detail": "An OAuth app can only act for a signed-in user, so an agent that must run without a user present will not fit.",
+    "fix": "If your agent must act without a user present, consider building a GitHub App instead.",
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "quote": "OAuth apps can only act on behalf of a user while GitHub Apps can either act on behalf of a user or independently of a user.",
+    "status": "sourced"
+   }
+  ],
+  "help": {
+   "claim": "GitHub points to its community discussions and its support contact for help with app setup.",
+   "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+   "quote": "Ask the GitHub community",
+   "status": "sourced"
+  }
+ },
+ "stats": {
+  "sourced": 15,
+  "unverified": 1,
+  "unknown": 1
+ },
+ "difficulty": {
+  "level": "Medium",
+  "reason": "Review depends on your app. 7 steps need a person."
+ },
+ "input": {
+  "app": "GitHub",
+  "use": "",
+  "audience": "outside customers"
+ },
+ "model": "claude-haiku-5-5",
+ "checkedAt": "2026-12-05T04:44:15.935Z",
+ "tokens": 60393
+}

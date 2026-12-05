@@ -1,0 +1,211 @@
+{
+ "id": "zoom",
+ "guide": {
+  "app": "Zoom App Marketplace (General app with OAuth)",
+  "review": {
+   "required": "unknown",
+   "claim": "Zoom reviews public and unlisted apps before outside users can install them.",
+   "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+   "quote": "Public and unlisted apps undergo a dedicated review process.",
+   "status": "unverified"
+  },
+  "wait": {
+   "value": "within 5 business days",
+   "claim": "Zoom's developer blog states a response time of within 5 business days for app review submissions.",
+   "url": "https://developers.zoom.us/blog/how-long-does-app-review-take/",
+   "quote": "The app review submission response time is within 5 business days.",
+   "status": "sourced"
+  },
+  "steps": [
+   {
+    "title": "Create a Zoom developer account",
+    "detail": "Sign in to the Zoom App Marketplace with an account that has developer permissions, such as the account owner, an admin, or a user given the Zoom for developers role.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developers.zoom.us/docs/integrations/create/",
+    "quote": "Use an account with developer permissions.",
+    "status": "sourced"
+   },
+   {
+    "title": "Create a General app",
+    "detail": "Open the Developer section, click Build an app, choose General app, and click Create.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developers.zoom.us/docs/integrations/create/",
+    "quote": "On the app creation screen, select General app and click Create.",
+    "status": "sourced"
+   },
+   {
+    "title": "Set OAuth redirect and allow list",
+    "detail": "Enter your development redirect URL and list every redirect URL Zoom should accept for your OAuth flow.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developers.zoom.us/docs/integrations/create/",
+    "quote": "Add any unique URLs that Zoom should allow as valid redirects for your OAuth flows.",
+    "status": "sourced"
+   },
+   {
+    "title": "Choose scopes with reasons",
+    "detail": "Select only the Zoom API scopes your app needs, and write a clear reason for each one in the Scope Description field.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developers.zoom.us/docs/integrations/create/",
+    "quote": "In the Scope Description field, explain how the requested scope is necessary for your app.",
+    "status": "sourced"
+   },
+   {
+    "title": "Test with internal users",
+    "detail": "Add the app to your own account on the Local Test page and share it with internal users before you submit.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developers.zoom.us/docs/integrations/create/",
+    "quote": "On the Local Test page, add and preview your app and share it with internal users.",
+    "status": "sourced"
+   },
+   {
+    "title": "Submit with production credentials",
+    "detail": "Set the audience to external Zoom users, complete the required fields, then submit from the App Submission page using production credentials.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+    "quote": "To submit your app for review, go to your app's build flow App Submission page.",
+    "status": "sourced"
+   },
+   {
+    "title": "Wait for Zoom review",
+    "detail": "Wait for the Zoom App Marketplace team to approve the app or send review notes, then answer any notes and resubmit if asked.",
+    "who": "human",
+    "waits": true,
+    "url": "https://developers.zoom.us/blog/how-long-does-app-review-take/",
+    "quote": "The app review submission response time is within 5 business days.",
+    "status": "sourced"
+   },
+   {
+    "title": "Activate the app",
+    "detail": "Activate the app after approval, either automatically or by choosing the activate action yourself, so outside users can use it.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developers.zoom.us/docs/build-flow/publish/",
+    "quote": "You must activate your app before it can be used.",
+    "status": "sourced"
+   }
+  ],
+  "have_ready": [
+   {
+    "title": "Production client ID",
+    "detail": "Use the production client ID and secret for the first submission, not the development ones.",
+    "url": "https://developers.zoom.us/docs/build-flow/publish/",
+    "quote": "Make sure your environment is using the Production Client ID during authorization.",
+    "status": "sourced"
+   },
+   {
+    "title": "Verified callback domains",
+    "detail": "Own each domain that receives Zoom callbacks and be ready to prove it with a DNS TXT record, an HTML file, a meta tag, or Zoom support.",
+    "url": "https://developers.zoom.us/docs/build-flow/submitting-apps-for-review/",
+    "quote": "We perform a one-time verification to make sure that the domain where you receive Zoom callbacks is owned by you.",
+    "status": "sourced"
+   },
+   {
+    "title": "Privacy policy and terms URLs",
+    "detail": "Have live URLs for your privacy policy and terms of use, because the build flow reads them as listing fields.",
+    "url": "https://developers.zoom.us/docs/build-flow/publish/",
+    "quote": "The build flow reads these URL fields, which you've entered as part of the app listing information for your app:",
+    "status": "sourced"
+   },
+   {
+    "title": "Test account and credentials",
+    "detail": "Prepare a test account with placeholder data, and log-in details for every user role, so reviewers can test the full flow.",
+    "url": "https://developers.zoom.us/docs/build-flow/publish/",
+    "quote": "provide test credentials that allow Zoom reviewers to fully experience your integration.",
+    "status": "sourced"
+   },
+   {
+    "title": "Technical design section",
+    "detail": "Complete the Technical Design section in the build flow, which describes your architecture, security controls, and how you use OAuth scope data.",
+    "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+    "quote": "all developers must complete the Technical Design section of the build flow.",
+    "status": "unverified"
+   },
+   {
+    "title": "Release notes with a test plan",
+    "detail": "Write a test plan in the release notes field so the reviewer can start functional testing on the first submission.",
+    "url": "https://developers.zoom.us/docs/build-flow/publish/",
+    "quote": "The best practice for this field is to include a test plan,",
+    "status": "sourced"
+   }
+  ],
+  "catches": [
+   {
+    "title": "Internal-only apps skip review",
+    "detail": "A private or internal-audience app skips review but cannot be installed by outside customers.",
+    "fix": "Choose External Zoom users as the audience so outside customers can install the app after review.",
+    "url": "https://developers.zoom.us/docs/build-flow/publish/",
+    "quote": "These apps are intended for internal use and don't require the standard Marketplace review.",
+    "status": "sourced"
+   },
+   {
+    "title": "Unneeded scopes can be rejected",
+    "detail": "The security team can reject any scope it finds unnecessary for the app, so extra scopes can delay approval.",
+    "fix": "Request only the scopes the app uses, and remove any that are unused before you submit.",
+    "url": "https://developers.zoom.us/docs/integrations/create/",
+    "quote": "If the Zoom Security Review team determines the requested scope is not necessary for your app, they may reject the scope request.",
+    "status": "sourced"
+   },
+   {
+    "title": "Branding and app name checks",
+    "detail": "Zoom can require a revision to any content, including the app name, if it breaks branding rules.",
+    "fix": "Pick a distinct app name and a clear description that follow Zoom's branding guidelines.",
+    "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+    "quote": "Zoom reserves the right to remove or require a revision to any content, in whole or part, including an app name",
+    "status": "sourced"
+   },
+   {
+    "title": "Wrong credentials on first submit",
+    "detail": "Using development credentials during the first submission can cause the review to fail or stall.",
+    "fix": "Switch to production credentials before you submit, and test the flow with them.",
+    "url": "https://developers.zoom.us/docs/build-flow/publish/",
+    "quote": "Make sure your environment is using the Production Client ID during authorization.",
+    "status": "sourced"
+   },
+   {
+    "title": "Review notes must be answered",
+    "detail": "You must reply to or acknowledge every review note before the app can be resubmitted.",
+    "fix": "Check the app status panel for notes, respond to each one, then resubmit.",
+    "url": "https://developers.zoom.us/docs/build-flow/publish/",
+    "quote": "You must review all notes from the Review Team and respond to or acknowledge them before resubmitting your app.",
+    "status": "sourced"
+   },
+   {
+    "title": "Remediation means resubmitting",
+    "detail": "If the app fails review, Zoom sends a report of open items that must be finished before a new submission.",
+    "fix": "Fix every open item in the report, then resubmit the app for review.",
+    "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+    "quote": "Once you have completed all open items you can resubmit the app for review.",
+    "status": "sourced"
+   }
+  ],
+  "help": {
+   "claim": "Zoom's developer docs point to Premier Developer Support and Zoom Support for help.",
+   "url": "https://developers.zoom.us/docs/build-flow/publish/",
+   "quote": "Premier Developer Support",
+   "status": "unverified"
+  }
+ },
+ "stats": {
+  "sourced": 20,
+  "unverified": 3,
+  "unknown": 0
+ },
+ "difficulty": {
+  "level": "Not rated",
+  "reason": "Review not confirmed. 8 steps need a person."
+ },
+ "input": {
+  "app": "Zoom",
+  "use": "",
+  "audience": "outside customers"
+ },
+ "model": "claude-haiku-5-5",
+ "checkedAt": "2026-12-05T04:44:27.806Z",
+ "tokens": 150835
+}

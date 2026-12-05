@@ -1,0 +1,19 @@
+{
+  "github": {
+    "date": "5 Dec 2026",
+    "note": "An OAuth app was registered on GitHub by following this guide, then deleted. No client secret was generated and no user was authorised.",
+    "steps": [1, 2, 3, 4, 5],
+    "differs": {
+      "6": "Registering shows a client ID only. No client secret exists until you generate one on the app page."
+    }
+  },
+  "zoom": {
+    "date": "5 Dec 2026",
+    "note": "A General app was created on Zoom by following this guide, taken to the Publish page, then removed. Nothing was submitted for review.",
+    "steps": [1, 3, 4],
+    "differs": {
+      "2": "Two agreements come first: Marketplace Terms of Use, then API License and Terms of Use. Build app then creates a General app at once, with no type picker. A client ID and secret already exist.",
+      "6": "Reached the Publish page; not submitted. Zoom lists 25 required fields in six groups before Submit is possible. Development and Production have separate credentials and redirect URLs. The page says the app goes to Marketplace Operations for a functional and security review."
+    }
+  }
+}

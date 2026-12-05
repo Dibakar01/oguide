@@ -1,0 +1,187 @@
+{
+ "id": "calendly",
+ "guide": {
+  "app": "Calendly",
+  "review": {
+   "required": "no",
+   "claim": "The official OAuth app pages describe creating a Sandbox or Production app with no review or approval step before outside users can connect.",
+   "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+   "quote": "select Sandbox for development and testing, or Production when your app is ready for real users.",
+   "status": "sourced"
+  },
+  "wait": {
+   "value": null,
+   "claim": "The provider does not state a review time.",
+   "url": null,
+   "quote": null,
+   "status": "unknown"
+  },
+  "steps": [
+   {
+    "title": "Sign in to Calendly",
+    "detail": "Log in to your Calendly account, or create one, so you can reach the developer tools.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "quote": "Log in to Calendly, or sign up for a Calendly account.",
+    "status": "sourced"
+   },
+   {
+    "title": "Create the OAuth app",
+    "detail": "Open the OAuth apps tab in developer tools and start a new app.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "quote": "On the OAuth apps tab, select Create OAuth app.",
+    "status": "sourced"
+   },
+   {
+    "title": "Enter app name and redirect",
+    "detail": "Give the app a name, enter one redirect address, and choose Sandbox to start.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "quote": "Enter exactly one URI.",
+    "status": "sourced"
+   },
+   {
+    "title": "Choose the scopes",
+    "detail": "Pick only the permissions your agent needs, then save the app.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "quote": "Select at least one scope.",
+    "status": "sourced"
+   },
+   {
+    "title": "Save the client credentials",
+    "detail": "Store the client ID, client secret and webhook signing key somewhere secure as soon as Calendly shows them.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "quote": "Copy all three values and store them securely before you leave this screen.",
+    "status": "sourced"
+   },
+   {
+    "title": "Add PKCE to sign-in",
+    "detail": "Build the sign-in request with a code verifier and an S256 code challenge.",
+    "who": "agent",
+    "waits": false,
+    "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "quote": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the S256 method.",
+    "status": "sourced"
+   },
+   {
+    "title": "Test, then create production app",
+    "detail": "Test the flow in Sandbox, then create a separate Production app for real customer data.",
+    "who": "human",
+    "waits": false,
+    "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "quote": "Create a second app for Production when you are ready to use real customer data.",
+    "status": "sourced"
+   }
+  ],
+  "have_ready": [
+   {
+    "title": "Calendly login",
+    "detail": "A Calendly account that can open developer tools.",
+    "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "quote": "Log in to Calendly, or sign up for a Calendly account.",
+    "status": "sourced"
+   },
+   {
+    "title": "Redirect URI",
+    "detail": "The web address where Calendly sends users after they approve your app. Enter one address.",
+    "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "quote": "the URL where Calendly sends users after they authorize your app.",
+    "status": "sourced"
+   },
+   {
+    "title": "App name",
+    "detail": "A name for the app that uses only letters, numbers, hyphens and spaces.",
+    "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "quote": "use letters, numbers, hyphens, and spaces only.",
+    "status": "sourced"
+   },
+   {
+    "title": "Scopes list",
+    "detail": "The set of Calendly permissions your app will request. Select at least one.",
+    "url": "https://developer.calendly.com/docs/authentication/scopes",
+    "quote": "Only include the scopes your app needs.",
+    "status": "sourced"
+   },
+   {
+    "title": "Client ID and secret",
+    "detail": "The client ID and client secret Calendly shows after you create the app.",
+    "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "quote": "Client secret: a secret that your server uses to authenticate with Calendly.",
+    "status": "sourced"
+   }
+  ],
+  "catches": [
+   {
+    "title": "Scopes must be enabled",
+    "detail": "A new OAuth app gets no API access until its scopes are requested and approved.",
+    "fix": "Select only the scopes your agent needs when you create the app.",
+    "url": "https://developer.calendly.com/docs/authentication/scopes",
+    "quote": "no API access is granted until scopes are explicitly requested and approved.",
+    "status": "sourced"
+   },
+   {
+    "title": "Production needs HTTPS redirects",
+    "detail": "A production app accepts only https redirect addresses, while sandbox also allows localhost http.",
+    "fix": "Use an https callback address on your server for the production app.",
+    "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "quote": "https URIs only",
+    "status": "unverified"
+   },
+   {
+    "title": "Client secret shown once",
+    "detail": "You cannot view the client secret or webhook signing key again after leaving the creation screen.",
+    "fix": "Save the values in your secrets store before you leave the screen.",
+    "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "quote": "You cannot view the client secret or the webhook signing key again.",
+    "status": "sourced"
+   },
+   {
+    "title": "Name character limits",
+    "detail": "The app name field accepts only certain characters.",
+    "fix": "Use letters, numbers, hyphens and spaces in the name.",
+    "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "quote": "use letters, numbers, hyphens, and spaces only.",
+    "status": "sourced"
+   },
+   {
+    "title": "Sandbox before production",
+    "detail": "Calendly recommends building in a sandbox app before going live with customer data.",
+    "fix": "Build and test in a sandbox app, then create the production app.",
+    "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+    "quote": "We recommend that you start with a Sandbox app for development.",
+    "status": "sourced"
+   }
+  ],
+  "help": {
+   "claim": "Calendly's developer pages point to its developer support team for technical questions and integration help.",
+   "url": "https://developer.calendly.com/docs/getting-started/overview",
+   "quote": "Reach our team directly for technical questions and integration help.",
+   "status": "sourced"
+  }
+ },
+ "stats": {
+  "sourced": 18,
+  "unverified": 1,
+  "unknown": 1
+ },
+ "difficulty": {
+  "level": "Easy",
+  "reason": "No review. 6 steps need a person."
+ },
+ "input": {
+  "app": "Calendly",
+  "use": "",
+  "audience": "outside customers"
+ },
+ "model": "claude-haiku-5-5",
+ "checkedAt": "2026-12-05T04:44:27.179Z",
+ "tokens": 222536
+}

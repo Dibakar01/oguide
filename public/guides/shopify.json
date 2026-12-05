@@ -1,0 +1,189 @@
+{
+ "id": "shopify",
+ "guide": {
+  "app": "Shopify",
+  "review": {
+   "required": "yes",
+   "claim": "Public apps must pass Shopify's app review before they can be published.",
+   "url": "https://shopify.dev/docs/apps/launch/app-store-review/review-process",
+   "quote": "When you submit an app, it goes through an app review process to make sure that it meets Shopify's requirements for safe, quality apps.",
+   "status": "sourced"
+  },
+  "wait": {
+   "value": null,
+   "claim": "The provider does not state a review time.",
+   "url": null,
+   "quote": null,
+   "status": "unknown"
+  },
+  "steps": [
+   {
+    "title": "Create a Partner account",
+    "detail": "Sign up for a Shopify Partner account before you start building the app.",
+    "who": "human",
+    "waits": false,
+    "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+    "quote": "You've created a Partner account",
+    "status": "unverified"
+   },
+   {
+    "title": "Create the app in Dev Dashboard",
+    "detail": "Create the app in the Dev Dashboard without a Shopify app template.",
+    "who": "human",
+    "waits": false,
+    "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+    "quote": "You've created an app that doesn't use a Shopify app template",
+    "status": "unverified"
+   },
+   {
+    "title": "Add the redirect URL",
+    "detail": "Register the exact callback URL your app uses after a merchant approves the install.",
+    "who": "human",
+    "waits": false,
+    "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+    "quote": "The complete URL specified here must be added to your app as an allowed redirection URL",
+    "status": "sourced"
+   },
+   {
+    "title": "Declare access scopes",
+    "detail": "List the scopes your app needs in the app's TOML file so they are sent with the app.",
+    "who": "agent",
+    "waits": false,
+    "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+    "quote": "This parameter should be omitted if you've pushed requested API access scopes with the TOML file",
+    "status": "unverified"
+   },
+   {
+    "title": "Build the OAuth callback flow",
+    "detail": "Send each store to the grant screen, then swap the returned code for an access token.",
+    "who": "agent",
+    "waits": false,
+    "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+    "quote": "exchange the authorization code from the confirmation redirect for an access token",
+    "status": "sourced"
+   },
+   {
+    "title": "Choose public distribution",
+    "detail": "Select public distribution in the Dev Dashboard, then build the App Store listing.",
+    "who": "human",
+    "waits": false,
+    "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+    "quote": "you can start creating your Shopify App Store listing",
+    "status": "sourced"
+   },
+   {
+    "title": "Submit the app for review",
+    "detail": "Run the automated checks, then click Submit your app once they pass.",
+    "who": "human",
+    "waits": false,
+    "url": "https://shopify.dev/docs/apps/launch/app-store-review/review-process",
+    "quote": "click the Submit your app button to send your app for review",
+    "status": "sourced"
+   },
+   {
+    "title": "Wait for Shopify approval",
+    "detail": "Wait for the review team to approve the app, and answer any feedback until it is published.",
+    "who": "human",
+    "waits": true,
+    "url": "https://shopify.dev/docs/apps/launch/app-store-review/review-process",
+    "quote": "After your app has been approved by the app review team, you'll receive an email confirming",
+    "status": "sourced"
+   }
+  ],
+  "have_ready": [
+   {
+    "title": "Partner account",
+    "detail": "A Shopify Partner account is needed before you can create and submit an app.",
+    "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+    "quote": "You've created a Partner account",
+    "status": "unverified"
+   },
+   {
+    "title": "Client ID and client secret",
+    "detail": "Your app's client credentials are needed to exchange the authorization code for a token.",
+    "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+    "quote": "You have your app's client credentials",
+    "status": "unverified"
+   },
+   {
+    "title": "Allowed redirect URL",
+    "detail": "Each callback URL must be added to the app settings in the Partner Dashboard before use.",
+    "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+    "quote": "The complete URL specified here must be added to your app as an allowed redirection URL",
+    "status": "sourced"
+   },
+   {
+    "title": "Protected customer data request",
+    "detail": "If your app reads protected customer fields, you must apply for access through the request form.",
+    "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review",
+    "quote": "If your app requires the use of protected customer data, then you can access the request form from this page",
+    "status": "sourced"
+   }
+  ],
+  "catches": [
+   {
+    "title": "Core requirements block review",
+    "detail": "If the app fails core requirements, Shopify pauses it before a reviewer looks at it.",
+    "fix": "Fix every issue listed on the App Store review page, then click Submit fixes.",
+    "url": "https://shopify.dev/docs/apps/launch/app-store-review/review-process",
+    "quote": "If your app doesn't meet core requirements that prevent a reviewer from reviewing your app",
+    "status": "sourced"
+   },
+   {
+    "title": "One new app in review",
+    "detail": "Your organization can have only one new app in review at a time.",
+    "fix": "Submit your most complete app first, since other new apps wait until it is published.",
+    "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review",
+    "quote": "Submit your most complete app first.",
+    "status": "sourced"
+   },
+   {
+    "title": "Protected data needs extra rules",
+    "detail": "Some customer data needs extra requirements, which can add review steps.",
+    "fix": "Request any protected data access before you submit the app for review.",
+    "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+    "quote": "Some data is considered protected customer data, and places additional requirements on your app.",
+    "status": "sourced"
+   },
+   {
+    "title": "Distribution choice is final",
+    "detail": "You cannot change the distribution method after you select it.",
+    "fix": "Choose public distribution now if stores outside your organization must install the app.",
+    "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+    "quote": "You can't change the method after you select it",
+    "status": "sourced"
+   },
+   {
+    "title": "Custom apps have install limits",
+    "detail": "A custom app installs on multiple stores only within the same Plus organization.",
+    "fix": "Use public distribution if your customers run stores outside one Plus organization.",
+    "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+    "quote": "A custom app can be installed on multiple stores when those stores belong to the same Plus organization.",
+    "status": "sourced"
+   }
+  ],
+  "help": {
+   "claim": "Shopify says review questions can be asked directly from the review feedback in the Partner Dashboard.",
+   "url": "https://shopify.dev/changelog/posts/new-app-submission-experience-in-the-partner-dashboard",
+   "quote": "a way to ask questions directly",
+   "status": "sourced"
+  }
+ },
+ "stats": {
+  "sourced": 14,
+  "unverified": 5,
+  "unknown": 1
+ },
+ "difficulty": {
+  "level": "Hard",
+  "reason": "Review required. 6 steps need a person."
+ },
+ "input": {
+  "app": "Shopify",
+  "use": "",
+  "audience": "outside customers"
+ },
+ "model": "claude-haiku-5-5",
+ "checkedAt": "2026-12-05T04:44:45.361Z",
+ "tokens": 158384
+}

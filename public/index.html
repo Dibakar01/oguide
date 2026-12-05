@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OGuide</title>
+<meta name="description" content="Type an app. Get a source-checked guide to setting up its OAuth app and getting it approved.">
+<style>
+/* Colour and type follow dibakarupadhyaya.com: warm paper, near-black ink, one red accent for "you are here". */
+@font-face { font-family: "Outfit"; src: url("/fonts/outfit-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --paper: #f3f1ee; --card: #fbfaf8; --ink: #1a1211; --accent: #d92819;
+  --soft: color-mix(in oklab, var(--ink) 62%, var(--paper)); --line: color-mix(in oklab, var(--ink) 14%, var(--paper)); --off: color-mix(in oklab, var(--ink) 26%, var(--paper));
+  --ok: #17663a; --ok-bg: #e2efe4; --warn: #8a4b06; --warn-bg: #f6e8d2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 0.94rem/1.45 "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 20px 28px; }
+h1 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 6px; text-wrap: balance; }
+h2 { font-size: 1.4rem; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+p { margin: 0; }
+.ic { width: 1.15em; height: 1.15em; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.2em; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 2.1rem; letter-spacing: -0.03em; line-height: 1; margin-bottom: 20px; color: inherit; text-decoration: none; width: fit-content; }
+.brand .ic { width: 1.1em; height: 1.1em; stroke-width: 2.2; color: var(--accent); }
+.soft { color: var(--soft); }
+.small { font-size: 0.82rem; }
+.t { font-weight: 600; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+form { margin-top: 22px; display: grid; gap: 10px; }
+.row { display: flex; gap: 10px; }
+input[type=text] { flex: 1; min-width: 0; font: inherit; padding: 12px 14px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink); }
+button, a.btn { font: inherit; font-weight: 600; padding: 12px 18px; min-height: 44px; border-radius: 10px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+button:active { transform: scale(0.97); }
+button[disabled] { background: var(--off); border-color: var(--off); color: #fff; cursor: not-allowed; transform: none; }
+button.quiet, a.quiet { background: var(--card); color: var(--ink); font-weight: 500; padding: 8px 12px; border-color: var(--line); }
+button.quiet[disabled] { background: var(--paper); color: var(--off); border-color: var(--line); }
+@media (hover: hover) { .quiet:not([disabled]):hover, .lib button:hover { border-color: var(--ink); } }
+details.more summary { cursor: pointer; color: var(--soft); width: fit-content; padding: 6px 0; }
+.more-body { display: grid; gap: 12px; padding-top: 6px; }
+label.field { display: grid; gap: 6px; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+legend { padding: 0 0 6px; }
+#browse { margin-top: 22px; }
+.error { margin-top: 18px; background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 14px; }
+
+/* Working: one small scene per stage, showing what the agent is doing. */
+#working { text-align: center; padding-top: 6vh; }
+.scene { height: 84px; width: 200px; margin: 0 auto 18px; position: relative; color: var(--ink); }
+.scene > div { position: absolute; inset: 0; display: none; }
+.scene.s0 .search, .scene.s1 .read, .scene.s2 .check { display: block; }
+.search .pages { display: flex; justify-content: space-between; padding: 26px 10px 0; color: var(--off); font-size: 1.9rem; }
+.search .lens { position: absolute; left: 0; top: 14px; font-size: 2.9rem; animation: sweep 2.4s ease-in-out infinite alternate; }
+@keyframes sweep { from { transform: translateX(0); } to { transform: translateX(148px); } }
+.read .sheet { width: 92px; height: 84px; margin: 0 auto; border: 2px solid var(--ink); border-radius: 8px; padding: 14px 12px; display: grid; gap: 8px; align-content: start; background: var(--card); }
+.read .sheet i { height: 4px; border-radius: 2px; background: var(--ink); width: 0; animation: write 2.4s ease-out infinite; }
+.read .sheet i:nth-child(2) { animation-delay: 0.4s; } .read .sheet i:nth-child(3) { animation-delay: 0.8s; } .read .sheet i:nth-child(4) { animation-delay: 1.2s; }
+@keyframes write { 0% { width: 0; } 30%, 100% { width: 100%; } }
+.check .rows { width: 150px; margin: 6px auto 0; display: grid; gap: 12px; }
+.check .rows div { display: flex; align-items: center; gap: 10px; }
+.check .rows i { flex: 1; height: 4px; border-radius: 2px; background: var(--off); }
+.check .rows .ic { color: var(--ok); opacity: 0; animation: tick 2.4s ease-out infinite; }
+.check .rows div:nth-child(2) .ic { animation-delay: 0.5s; } .check .rows div:nth-child(3) .ic { animation-delay: 1s; }
+@keyframes tick { 0% { opacity: 0; transform: scale(0.4); } 25%, 100% { opacity: 1; transform: scale(1); } }
+.stages { list-style: none; margin: 22px auto 0; padding: 0; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.stages li { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; color: var(--off); background: var(--card); }
+.stages li.on { color: var(--ink); border-color: var(--accent); font-weight: 600; }
+.stages li.done { color: var(--ok); background: var(--ok-bg); border-color: var(--ok-bg); }
+#now { margin-top: 16px; min-height: 3em; overflow-wrap: anywhere; }
+
+/* Library: one searchable list */
+#find { width: 100%; margin-top: 14px; }
+.lib { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.lib button { width: 100%; background: var(--card); color: var(--ink); border: 1px solid var(--line); padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-content: stretch; gap: 4px 12px; text-align: left; font-weight: 400; }
+.lib .t { font-size: 1rem; overflow-wrap: anywhere; }
+.lib .new { margin-left: 8px; font-weight: 500; color: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+.lib .fs { grid-column: 1; display: flex; flex-wrap: wrap; gap: 2px 14px; min-width: 0; }
+.lib span.f { display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; }
+.lib span.f .ic { flex: none; }
+.lib span.f .v { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lib .ic.end { grid-column: 2; grid-row: 1 / span 2; color: var(--soft); }
+
+/* Guide: the whole overview fits one view. The page never scrolls; a long panel scrolls inside itself. */
+main:has(#guide:not([hidden])) { height: 100dvh; display: flex; flex-direction: column; }
+#guide { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#guide > * { flex: none; }
+#guide > .panel { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+.bar { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.bar div { display: flex; gap: 8px; flex-wrap: wrap; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 3px; align-content: start; min-width: 0; }
+.tile b { font-size: 1rem; line-height: 1.2; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.with-ic { display: flex; align-items: center; gap: 6px; }
+.meter, .split { display: flex; gap: 3px; margin: 3px 0 1px; }
+.meter i, .split i { height: 8px; flex: 1; border-radius: 4px; background: var(--line); }
+.meter i.on, .split i.agent { background: var(--ink); }
+.split i.human { background: var(--card); border: 1.5px solid var(--ink); }
+.chip { border-radius: 999px; padding: 1px 9px 1px 7px; font-weight: 600; font-size: 0.78rem; display: inline-flex; align-items: center; gap: 4px; width: fit-content; text-decoration: none; }
+.chip.sourced, .chip.tested { background: var(--ok-bg); color: var(--ok); }
+.chip.unverified, .chip.unknown { background: var(--warn-bg); color: var(--warn); }
+
+.strip { overflow-x: auto; overflow-y: hidden; margin-top: 10px; padding: 8px 8px 6px; }
+.line { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; width: max-content; min-width: 100%; justify-content: space-between; align-items: flex-start; background: linear-gradient(var(--line), var(--line)) 0 17px / 100% 2px no-repeat; }
+.line li { display: grid; justify-items: center; gap: 4px; font-size: 0.75rem; color: var(--soft); }
+.line button { width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 50%; background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); font-variant-numeric: tabular-nums; }
+.line button.agent { background: var(--ink); color: var(--paper); }
+.line button[aria-current=step] { box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--accent); }
+.line li { flex: none; }
+.line li.wait { flex: 0 1 auto; min-width: 96px; grid-template-columns: minmax(0, 1fr); }
+.line .mark { height: 36px; max-width: 100%; display: inline-flex; align-items: center; gap: 5px; padding: 0 10px; border-radius: 999px; background: var(--warn-bg); color: var(--warn); font-weight: 600; white-space: nowrap; }
+.line .mark .ic { flex: none; }
+.line .mark .v { overflow: hidden; text-overflow: ellipsis; }
+/* Wide screens: the line always fits; a long wait is cut short, with the full text on hover and in the wait tile. */
+@media (min-width: 601px) { .line { width: 100%; min-width: 0; } }
+.line .mark.live { background: var(--ok-bg); color: var(--ok); }
+
+.tabs { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.tabs button { min-height: 36px; padding: 6px 12px; border-radius: 999px; background: var(--card); color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
+.tabs button[aria-pressed=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.panel { margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
+.panel .top { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.panel .nav { display: flex; justify-content: space-between; margin-top: 4px; }
+.who { font-size: 0.75rem; border-radius: 6px; padding: 1px 7px; border: 1.5px solid var(--ink); display: inline-flex; align-items: center; gap: 4px; }
+.who.agent { background: var(--ink); color: var(--paper); }
+.rows { display: grid; }
+.rows details { border-top: 1px solid var(--line); }
+.rows details:first-child { border-top: 0; }
+.rows summary { cursor: pointer; padding: 9px 0; display: flex; align-items: center; gap: 8px; list-style: none; }
+.rows summary::-webkit-details-marker { display: none; }
+.rows summary .t { flex: 1; }
+.rows .body { display: grid; gap: 6px; padding: 0 0 12px 26px; }
+.ev { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 0.8rem; }
+.ev details { flex-basis: 100%; }
+.ev summary { cursor: pointer; color: var(--soft); width: fit-content; }
+blockquote { margin: 4px 0 0; padding: 6px 10px; border-left: 3px solid var(--line); color: var(--soft); }
+dialog { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; max-width: min(560px, calc(100vw - 32px)); color: var(--ink); background: var(--card); }
+dialog::backdrop { background: rgba(20, 24, 28, 0.45); }
+dialog h3 { margin: 0 0 8px; font-size: 1rem; }
+.key { display: grid; gap: 6px; font-size: 0.82rem; color: var(--soft); margin: 12px 0; }
+.sources { margin: 0; padding-left: 18px; font-size: 0.82rem; overflow-wrap: anywhere; display: grid; gap: 4px; }
+/* Squircles where the browser supports them; plain rounded corners elsewhere. */
+@supports (corner-shape: squircle) {
+  input[type=text], button, a.btn, .error, .tile, .panel, dialog, .read .sheet, .who { corner-shape: squircle; }
+  input[type=text], button, a.btn, .error { border-radius: 18px; }
+  .tile, .panel, dialog { border-radius: 26px; }
+  .read .sheet { border-radius: 16px; }
+  .who { border-radius: 10px; }
+  .line button, .tabs button { corner-shape: round; }
+  .line button { border-radius: 50%; }
+  .tabs button { border-radius: 999px; }
+}
+@media (max-width: 600px) {
+  main { padding: 16px 16px 20px; }
+  .brand { font-size: 1.7rem; margin-bottom: 14px; }
+  .row { flex-direction: column; }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .line { justify-content: flex-start; }
+  .bar { flex-wrap: nowrap; margin-bottom: 10px; }
+  .bar div { flex-wrap: nowrap; }
+  .bar .ico span { display: none; }
+  .bar .quiet { padding: 8px 10px; }
+  .tile .why { display: none; }
+  .panel { padding: 12px 14px; gap: 6px; }
+  .tabs { flex-wrap: nowrap; }
+  .tabs button { padding: 6px 10px; font-size: 0.82rem; white-space: nowrap; }
+  .tabs .ic { display: none; }
+  .bar button, .bar a { white-space: nowrap; }
+  .line li.wait { max-width: 62vw; }
+}
+@media (max-width: 360px) {
+  .bar, .bar div { gap: 6px; }
+  .bar .quiet { padding: 8px 7px; }
+  .tabs { gap: 4px; }
+  .tabs button { padding: 6px 8px; font-size: 0.76rem; }
+}
+/* Short phones: let the page scroll instead of squeezing the panel. */
+@media (max-width: 600px) and (max-height: 699px) {
+  main:has(#guide:not([hidden])) { height: auto; min-height: 100dvh; }
+  #guide > .panel { overflow-y: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active { transform: none; }
+  .search .lens { animation: none; transform: translateX(74px); }
+  .read .sheet i { animation: none; width: 100%; }
+  .check .rows .ic { animation: none; opacity: 1; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.500-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-ready" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="6" r="2.500"/><path d="M8.500 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.500"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+<main>
+  <a class="brand" href="./" id="brand"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>OGuide</a>
+
+  <section id="home">
+    <h1>Find out how hard an app is to connect.</h1>
+    <p class="soft small">Type an app. Get the steps to set up its OAuth app. Each line is checked against its source.</p>
+    <form id="form">
+      <div class="row">
+        <input type="text" id="app" name="app" placeholder="App name or website" maxlength="80" autocomplete="off" required aria-label="App name or website">
+        <button id="go" type="submit" disabled>Make guide</button>
+      </div>
+      <details class="more small">
+        <summary>Add details (optional)</summary>
+        <div class="more-body">
+          <label class="field" for="use">What will your agent do with this app?
+            <input type="text" id="use" name="use" maxlength="200" placeholder="Example: read orders and draft replies">
+          </label>
+          <fieldset>
+            <legend>Who will connect their account?</legend>
+            <label><input type="radio" name="audience" id="aud-customers" value="customers" checked> Outside customers</label>
+            <label><input type="radio" name="audience" id="aud-team" value="team"> Only my own team</label>
+          </fieldset>
+        </div>
+      </details>
+    </form>
+    <a class="btn quiet" id="browse" href="?library" hidden><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span>Browse ready guides</span></a>
+    <div id="status" aria-live="polite"></div>
+  </section>
+
+  <section id="library" hidden>
+    <div class="bar"><button class="quiet" type="button" id="lib-back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><span>Back</span></button>
+      <button class="quiet" type="button" id="lib-new"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>New guide</span></button></div>
+    <h1>Ready guides.</h1>
+    <p class="soft small">Each one was made by the same agent and checked the same way.</p>
+    <input type="text" id="find" placeholder="Search ready guides" autocomplete="off" aria-label="Search ready guides">
+    <ul class="lib" id="lib"></ul>
+    <p class="soft small" id="none" hidden>No ready guide matches. Use New guide to make one.</p>
+  </section>
+
+  <section id="working" hidden aria-live="polite">
+    <div class="scene s0" id="scene" aria-hidden="true">
+      <div class="search"><div class="pages"><svg class="ic"><use href="#i-page"/></svg><svg class="ic"><use href="#i-page"/></svg><svg class="ic"><use href="#i-page"/></svg><svg class="ic"><use href="#i-page"/></svg></div><svg class="ic lens"><use href="#i-search"/></svg></div>
+      <div class="read"><div class="sheet"><i></i><i></i><i></i><i></i></div></div>
+      <div class="check"><div class="rows"><div><i></i><svg class="ic"><use href="#i-check"/></svg></div><div><i></i><svg class="ic"><use href="#i-check"/></svg></div><div><i></i><svg class="ic"><use href="#i-check"/></svg></div></div></div>
+    </div>
+    <h1 id="working-title">Working.</h1>
+    <p class="soft small" id="working-sub"></p>
+    <ol class="stages" id="stages" hidden></ol>
+    <p class="soft small" id="now"></p>
+  </section>
+
+  <article id="guide" hidden></article>
+  <dialog id="about" aria-labelledby="about-h"></dialog>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+// Build DOM with text nodes only, so nothing from a fetched page can run as markup.
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) if (v != null && v !== false) k === "class" ? (el.className = v) : el.setAttribute(k, v);
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
+  return el;
+}
+const SVG = "http://www.w3.org/2000/svg";
+function icon(name) {
+  const svg = document.createElementNS(SVG, "svg"), use = document.createElementNS(SVG, "use");
+  svg.setAttribute("class", "ic");
+  svg.setAttribute("aria-hidden", "true");
+  use.setAttribute("href", "#i-" + name);
+  svg.append(use);
+  return svg;
+}
+const btn = (cls, ic, label, onclick, props) => { const b = h("button", { class: cls, type: "button", ...props }, ic && icon(ic), label && h("span", null, label)); b.onclick = onclick; return b; };
+const httpsUrl = (u) => { try { return new URL(u).protocol === "https:" ? u : null; } catch { return null; } };
+const host = (u) => new URL(u).hostname.replace(/^www\./, "");
+const LABEL = { sourced: "Source says", unverified: "Not verified", unknown: "No source found" };
+const REVIEW = { yes: "Required", no: "Not required", depends: "Depends on your app" };
+const go = (query) => { history.pushState(null, "", query || location.pathname); route(); };
+
+// Four screens, one visible at a time.
+function show(name) {
+  for (const id of ["home", "library", "working", "guide"]) $(id).hidden = id !== name;
+  if (name !== "guide") document.title = "OGuide";
+  scrollTo(0, 0);
+}
+const STAGES = [["search", "Search"], ["page", "Read"], ["check", "Check"]];
+function working(title, sub, staged) {
+  $("working-title").textContent = title;
+  $("working-sub").textContent = sub;
+  $("now").textContent = "";
+  $("stages").hidden = !staged;
+  stage(staged ? 0 : 1);
+  show("working");
+}
+function stage(n) {
+  $("scene").className = "scene s" + n;
+  $("stages").replaceChildren(...STAGES.map(([ic, label], i) =>
+    h("li", { class: i < n ? "done" : i === n ? "on" : "" }, icon(i < n ? "check" : ic), label)));
+}
+function fail(msg) {
+  $("status").replaceChildren(h("p", { class: "error" }, msg));
+  show("home");
+}
+
+const chip = (c) => h("span", { class: "chip " + c.status }, icon(c.status === "sourced" ? "check" : "question"), LABEL[c.status] || LABEL.unknown);
+function evidence(c) {
+  const url = httpsUrl(c.url);
+  return h("div", { class: "ev" }, chip(c),
+    url && h("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, host(url)),
+    c.quote && h("details", null, h("summary", null, c.status === "sourced" ? "Quote" : "Quote not found on the page"), h("blockquote", null, c.quote)));
+}
+const whoTag = (w) => h("span", { class: "who " + (w === "agent" ? "agent" : "human") }, icon(w === "agent" ? "bot" : "person"), w === "agent" ? "Agent" : "Person");
+const meter = (level) => h("div", { class: "meter", "aria-hidden": "true" }, [1, 2, 3].map((n) => h("i", { class: n <= ({ Easy: 1, Medium: 2, Hard: 3 }[level] || 0) ? "on" : "" })));
+
+let G = null, tab = "steps", sel = 0, tested = {};
+
+function render(saved) {
+  G = saved; tab = "steps"; sel = 0;
+  draw();
+  show("guide");
+  document.title = (saved.guide.app || "App") + " on OGuide";
+}
+
+function draw(focus) {
+  const g = G.guide, steps = g.steps || [], s = G.stats || {}, ready = g.have_ready || [], catches = g.catches || [];
+  const total = (s.sourced || 0) + (s.unverified || 0) + (s.unknown || 0);
+  const humans = steps.filter((x) => x.who !== "agent").length;
+  const diff = G.difficulty || { level: "Not rated", reason: "" };
+  const done = (tested[G.id] || {}).steps || [], differs = (tested[G.id] || {}).differs || {};
+  const link = location.origin + location.pathname + "?g=" + G.id;
+  const start = steps.map((y) => httpsUrl(y.url)).find(Boolean);
+  const copy = btn("quiet ico", "link", "Copy link", () => navigator.clipboard.writeText(link).then(() => (copy.lastChild.textContent = "Link copied"), () => (copy.lastChild.textContent = link)));
+  const pick = (i) => { sel = i; tab = "steps"; draw("step"); };
+  const setTab = (t) => { tab = t; draw("tab"); };
+
+  const line = h("ol", { class: "line" }, steps.flatMap((x, i) => [
+    h("li", null, btn(x.who === "agent" ? "agent" : "", null, String(i + 1), () => pick(i),
+      { "aria-label": `Step ${i + 1}: ${x.title || ""}. ${x.who === "agent" ? "An agent can do this" : "Needs a person"}.`, "aria-current": tab === "steps" && i === sel ? "step" : null, "data-i": i }),
+      icon(x.who === "agent" ? "bot" : "person")),
+    x.waits === true && h("li", { class: "wait" }, h("span", { class: "mark", title: g.wait?.value || "Wait" }, icon("clock"), h("span", { class: "v" }, g.wait?.value || "Wait")), "Review"),
+  ]), h("li", null, h("span", { class: "mark live" }, icon("flag"), "Live")));
+  line.addEventListener("keydown", (e) => {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (d && steps[sel + d]) { e.preventDefault(); pick(sel + d); }
+  });
+
+  const row = (c, ic, extra) => h("details", { name: "row" },
+    h("summary", null, icon(ic), h("span", { class: "t" }, c.title || ""), h("span", { class: "chip " + c.status, title: LABEL[c.status] }, icon(c.status === "sourced" ? "check" : "question"))),
+    h("div", { class: "body" }, c.detail && h("span", null, c.detail), extra, evidence(c)));
+  const x = steps[sel] || {};
+  const panel =
+    tab === "steps" ? h("div", { class: "panel" },
+      h("div", { class: "top" }, h("span", { class: "soft small" }, `Step ${sel + 1} of ${steps.length}`), whoTag(x.who),
+        x.waits === true && h("span", { class: "chip unverified" }, icon("clock"), "You wait here"),
+        done.includes(sel + 1) && h("span", { class: "chip tested" }, icon("check"), "Tested"),
+        differs[sel + 1] && h("span", { class: "chip unverified" }, icon("alert"), "Tested, see note")),
+      h("b", null, x.title || ""), x.detail && h("p", null, x.detail),
+      differs[sel + 1] && h("p", { class: "small" }, h("b", null, "In a real setup: "), differs[sel + 1]), evidence(x),
+      h("div", { class: "nav" }, btn("quiet", "back", "Back", () => pick(sel - 1), { disabled: sel === 0 ? "" : null }), btn("quiet", "go", "Next", () => pick(sel + 1), { disabled: sel >= steps.length - 1 ? "" : null })))
+    : tab === "ready" ? h("div", { class: "panel rows" }, ready.map((c) => row(c, "ready")))
+    : h("div", { class: "panel rows" }, catches.map((c) => row(c, "alert", c.fix && h("span", null, h("b", null, "What to do: "), c.fix))),
+        g.help && row({ ...g.help, title: "Where to get help", detail: g.help.claim }, "question"));
+
+  $("guide").replaceChildren(
+    h("div", { class: "bar" }, h("div", null, btn("quiet ico", "back", "New guide", () => go(), { "aria-label": "New guide" }), library.length > 0 && btn("quiet ico", "grid", "Library", () => go("?library"), { "aria-label": "Ready guides" })),
+      h("div", null, start && h("a", { class: "btn quiet", href: start, title: host(start), target: "_blank", rel: "noopener noreferrer" }, icon("go"), h("span", null, "Start here")),
+        btn("quiet ico", "page", "Sources", about, { "aria-label": "Sources and labels" }), copy)),
+    h("h2", null, g.app || "This app"),
+    h("p", { class: "soft small" }, `Checked ${new Date(G.checkedAt).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}. ${s.sourced || 0} of ${total} lines match their source.`),
+    h("div", { class: "tiles" },
+      h("div", { class: "tile" }, h("span", { class: "soft small with-ic" }, icon("gauge"), "Difficulty"), h("b", null, diff.level), meter(diff.level), h("span", { class: "small soft why" }, diff.reason)),
+      h("div", { class: "tile" }, h("span", { class: "soft small with-ic" }, icon("shield"), "Provider review"), h("b", null, REVIEW[g.review?.required] || "Not confirmed"), chip(g.review || { status: "unknown" })),
+      h("div", { class: "tile" }, h("span", { class: "soft small with-ic" }, icon("clock"), "Approval wait"), h("b", { title: g.wait?.value }, g.wait?.value || "Not stated"), chip(g.wait || { status: "unknown" })),
+      h("div", { class: "tile" }, h("span", { class: "soft small with-ic" }, icon("list"), "Effort"), h("b", null, `${steps.length} steps`),
+        h("div", { class: "split", "aria-hidden": "true" }, steps.map((y) => h("i", { class: y.who === "agent" ? "agent" : "human" }))),
+        h("span", { class: "small soft" }, `${humans} person, ${steps.length - humans} agent`)),
+    ),
+    h("div", { class: "strip" }, line),
+    h("div", { class: "tabs" },
+      btn("", "route", "Steps", () => setTab("steps"), { "aria-pressed": tab === "steps", "data-tab": "steps" }),
+      ready.length > 0 && btn("", "ready", `Have ready (${ready.length})`, () => setTab("ready"), { "aria-pressed": tab === "ready", "data-tab": "ready" }),
+      (catches.length > 0 || g.help) && btn("", "alert", `Blockers (${catches.length})`, () => setTab("catches"), { "aria-pressed": tab === "catches", "data-tab": "catches" })),
+    panel,
+  );
+  if (focus === "step") $("guide").querySelector(`.line button[data-i="${sel}"]`)?.focus();
+  if (focus === "tab") $("guide").querySelector(`.tabs button[data-tab="${tab}"]`)?.focus();
+}
+
+function about() {
+  const g = G.guide, t = tested[G.id];
+  const urls = [...new Set([g.review, g.wait, g.help, ...(g.steps || []), ...(g.have_ready || []), ...(g.catches || [])].filter((c) => c && c.status === "sourced").map((c) => c.url))].filter(httpsUrl);
+  $("about").replaceChildren(
+    h("h3", { id: "about-h" }, "Sources and labels"),
+    h("ul", { class: "sources" }, urls.map((u) => h("li", null, h("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, u)))),
+    h("div", { class: "key" },
+      h("p", null, h("span", { class: "chip sourced" }, icon("check"), LABEL.sourced), " The quote was found on the linked page."),
+      h("p", null, h("span", { class: "chip unverified" }, icon("question"), LABEL.unverified), " The agent gave a quote. The check did not find it. Treat the line as a lead."),
+      h("p", null, h("span", { class: "chip unknown" }, icon("question"), LABEL.unknown), " No official source was found. Ask the provider."),
+      h("p", null, "Difficulty follows the checked review answer: required is Hard, depends is Medium, none is Easy."),
+      h("p", null, t ? `Tested on ${t.date}: ${t.note}` : "Person or Agent is the agent's reading of the docs. No real setup was completed to test this guide."),
+    ),
+    btn("quiet", null, "Close", () => $("about").close()),
+  );
+  $("about").showModal();
+}
+
+let library = [];
+const cache = new Map();
+async function fetchGuide(id) {
+  if (cache.has(id)) return cache.get(id);
+  const lib = library.find((x) => x.id === id);
+  const res = await fetch(lib && !lib.live ? `/guides/${id}.json` : `/api/guide/${encodeURIComponent(id)}`);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Guide not found.");
+  cache.set(id, data);
+  return data;
+}
+async function load(id) {
+  working("Opening the guide.", "", false);
+  try { render(await fetchGuide(id)); } catch (e) { fail(e.message === "Failed to fetch" ? "Could not open the guide. Try again." : e.message); }
+}
+function filterLib() {
+  const q = $("find").value.trim().toLowerCase();
+  let shown = 0;
+  for (const li of $("lib").children) { li.hidden = !li.dataset.name.includes(q); if (!li.hidden) shown++; }
+  $("none").hidden = shown > 0;
+}
+const fact = (ic, text, tone = " soft") => h("span", { class: "f small" + tone, title: text }, icon(ic), h("span", { class: "v" }, text));
+async function showLibrary() {
+  working("Opening the library.", "", false);
+  const all = (await Promise.all(library.map((x) => fetchGuide(x.id).then((d) => ({ ...d, live: x.live }), () => null)))).filter(Boolean);
+  $("lib").replaceChildren(...all.map((d) => {
+    const g = d.guide, row = h("button", { type: "button" },
+      h("span", { class: "t" }, g.app || d.id, d.live && h("span", { class: "new small" }, "Made by a visitor")),
+      h("span", { class: "fs" },
+        fact("gauge", (d.difficulty || {}).level || "Not rated", ""),
+        fact("shield", "Review: " + (REVIEW[g.review?.required] || "Not confirmed")),
+        fact("clock", g.wait?.value || "Wait not stated"),
+        fact("list", `${(g.steps || []).length} steps`)));
+    row.append(Object.assign(icon("go"), {}));
+    row.lastChild.classList.add("end");
+    row.onclick = () => go("?g=" + d.id);
+    return h("li", { "data-name": (g.app || d.id).toLowerCase() }, row);
+  }));
+  $("find").value = "";
+  filterLib();
+  show("library");
+}
+
+async function generate(body) {
+  working(`Researching ${body.app}.`, "This takes about a minute. Keep this page open.", true);
+  try {
+    const res = await fetch("/api/guide", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    if (!res.ok) return fail((await res.json()).error || "Request failed.");
+    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buf = "", done = false;
+    for (;;) {
+      const chunk = await reader.read();
+      if (chunk.done) break;
+      buf += chunk.value;
+      const lines = buf.split("\n");
+      buf = lines.pop();
+      for (const l of lines.filter(Boolean)) {
+        const ev = JSON.parse(l);
+        if (ev.type === "progress") {
+          $("now").textContent = ev.text;
+          if (ev.text.startsWith("Reading")) stage(1);
+          if (ev.text.startsWith("Checking")) stage(2);
+        }
+        if (ev.type === "error") { fail(ev.message); done = true; }
+        if (ev.type === "guide") { cache.set(ev.id, ev); fetch("/api/guides").then((r) => r.json()).then(addLive).catch(() => {}); history.pushState(null, "", "?g=" + ev.id); render(ev); done = true; }
+      }
+    }
+    if (!done) fail("The connection closed before the guide was ready. Try again.");
+  } catch {
+    fail("Could not reach the server. Try again.");
+  }
+}
+
+function route() {
+  const q = new URLSearchParams(location.search), id = q.get("g");
+  if ($("about").open) $("about").close();
+  if (id) return load(id);
+  if (q.has("library") && library.length) return showLibrary();
+  show("home");
+}
+
+// The button is grey until there is something to act on.
+$("app").addEventListener("input", () => ($("go").disabled = $("app").value.trim().length < 2));
+$("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const app = $("app").value.trim();
+  if (app.length < 2) return;
+  $("status").replaceChildren();
+  const use = $("use").value.trim();
+  const saved = !use && library.find((x) => x.app.toLowerCase() === app.toLowerCase());
+  if (saved) return go("?g=" + saved.id);
+  generate({ app, use, audience: $("aud-team").checked ? "team" : "customers" });
+});
+const inPage = (el, query) => el.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(query); });
+inPage($("brand"));
+inPage($("browse"), "?library");
+$("lib-back").onclick = () => (history.length > 1 ? history.back() : go());
+$("lib-new").onclick = () => go();
+$("find").addEventListener("input", filterLib);
+addEventListener("popstate", route);
+
+// Library = the checked-in guides, then guides visitors have made, one per app.
+function addLive(list) {
+  for (const x of list) {
+    if (!x || !x.id || !x.app) continue;
+    const name = x.app.toLowerCase();
+    library = library.filter((y) => !(y.live && y.app.toLowerCase() === name));
+    if (!library.some((y) => y.app.toLowerCase() === name)) library.push({ id: x.id, app: x.app, live: true });
+  }
+  if (library.length) { $("browse").lastChild.textContent = `Browse ready guides (${library.length})`; $("browse").hidden = false; }
+}
+(async () => {
+  try { library = await (await fetch("/guides/index.json")).json(); } catch {}
+  try { addLive(await (await fetch("/api/guides")).json()); } catch {}
+  try { tested = await (await fetch("/guides/tested.json")).json(); } catch {}
+  if (library.length) { $("browse").lastChild.textContent = `Browse ready guides (${library.length})`; $("browse").hidden = false; }
+  route();
+})();
+</script>
+</body>
+</html>
